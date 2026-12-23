@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>찌릿! 3D 눈빛 보내기</title>
+<meta name="description" content="눈빛을 보내 내 뒤로 줄 세우고, 라이벌에게서 지켜내는 3D 브라우저 게임">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👀</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="game" aria-label="게임 화면. 방향키로 걷고 스페이스바로 눈빛을 보냅니다."></canvas>
+<div id="tags" aria-hidden="true"></div>
+
+<div id="hud" hidden>
+  <span class="stat" id="goal"></span>
+  <div id="clock" role="img" aria-label="남은 시간"><i></i></div>
+  <span class="stat" id="score">0</span>
+  <button id="sound" aria-label="소리 끄기"></button>
+  <button id="pause" aria-label="일시정지"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+</div>
+<div id="notice" role="status"></div>
+<button id="gaze" hidden>눈빛!</button>
+
+<section class="screen" id="title">
+  <h1>찌릿!</h1>
+  <p>눈빛으로 사로잡고 라이벌에게서 지키세요</p>
+  <div class="bottom">
+    <div id="cast" role="group" aria-label="캐릭터 고르기"></div>
+    <button class="go" id="start">시작하기</button>
+    <div id="best" hidden></div>
+  </div>
+</section>
+
+<section class="screen" id="card" hidden>
+  <div role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+    <h2 id="cardTitle"></h2>
+    <p class="body" id="cardBody"></p>
+    <button class="go" id="cardGo"></button>
+    <button class="sub" id="cardSub"></button>
+  </div>
+</section>
+<noscript>이 게임은 자바스크립트를 켜야 실행됩니다.</noscript>
+<script type="module" src="game.js"></script>
+</body>
+</html>
